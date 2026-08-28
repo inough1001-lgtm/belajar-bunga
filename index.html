@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Soal Matematika Keuangan: Bunga Tunggal & Bunga Majemuk</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --border-color: #e0e0e0;
+            --success-color: #2ecc71;
+            --warning-color: #f1c40f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        .section-title h2 {
+            font-size: 1.5rem;
+        }
+
+        .question-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease;
+        }
+
+        .question-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .question-number {
+            font-weight: bold;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .badge {
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .badge-tunggal {
+            background-color: #e8f4f8;
+            color: #2980b9;
+        }
+
+        .badge-majemuk {
+            background-color: #fef9e7;
+            color: #d35400;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 600px) {
+            .options {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-btn {
+            background-color: #f8f9fa;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            outline: none;
+            width: 100%;
+        }
+
+        .option-btn:hover {
+            background-color: #eef2f5;
+            border-color: var(--secondary-color);
+        }
+
+        .option-btn.selected {
+            border-color: var(--secondary-color);
+            background-color: #ebf5fb;
+            font-weight: bold;
+        }
+
+        .option-btn.correct {
+            background-color: #d4edda !important;
+            border-color: #28a745 !important;
+            color: #155724 !important;
+        }
+
+        .option-btn.incorrect {
+            background-color: #f8d7da !important;
+            border-color: #dc3545 !important;
+            color: #721c24 !important;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-hint {
+            background-color: #f39c12;
+            color: white;
+        }
+
+        .btn-hint:hover {
+            background-color: #d68910;
+        }
+
+        .btn-explain {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-explain:hover {
+            background-color: #1a252f;
+        }
+
+        .box {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            font-size: 0.95rem;
+        }
+
+        .hint-box {
+            background-color: #fef9e7;
+            border-left: 4px solid #f1c40f;
+            color: #7d6608;
+        }
+
+        .explain-box {
+            background-color: #eaedd9;
+            border-left: 4px solid #27ae60;
+            color: #1e8449;
+        }
+
+        .formula-box {
+            background: #ffffff;
+            border: 1px dashed #bdc3c7;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+        }
+
+        .score-board {
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            background: var(--primary-color);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            margin-bottom: 25px;
+        }
+
+        .score-board h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .score-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2ecc71;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #7f8c8d;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Latihan Soal Matematika Keuangan</h1>
+        <p>Topik: 5 Soal Bunga Tunggal & 5 Soal Bunga Majemuk</p>
+    </header>
+
+    <div class="score-board">
+        <h3>Progres Latihan Anda</h3>
+        <div>Skor: <span id="score" class="score-value">0</span> / 10</div>
+    </div>
+
+    <!-- SEKSI BUNGA TUNGGAL -->
+    <div class="section-title">
+        <h2>Bagian 1: Bunga Tunggal</h2>
+    </div>
+
+    <!-- Soal 1 -->
+    <div class="question-card" id="q1">
+        <div class="question-header">
+            <span class="question-number">Soal 1</span>
+            <span class="badge badge-tunggal">Bunga Tunggal</span>
+        </div>
+        <div class="question-text">
+            Budi menabung uang di bank sebesar <strong>Rp 5.000.000,00</strong> dengan suku bunga tunggal <strong>6% per tahun</strong>. Berapakah besar bunga yang diperoleh Budi setelah <strong>3 tahun</strong>?
+        </div>
+        <div class="options">
+            <button class="option-btn" onclick="checkAnswer(1, 'A', false, this)">A. Rp 750.000,00</button>
+            <button class="option-btn" onclick="checkAnswer(1, 'B', true, this)">B. Rp 900.000,00</button>
+            <button class="option-btn" onclick="checkAnswer(1, 'C', false, this)">C. Rp 1.000.000,00</button>
+            <button class="option-btn" onclick="checkAnswer(1, 'D', false, this)">D. Rp 5.900.000,00</button>
+        </div>
+        <div class="action-buttons">
+            <button class="btn btn-hint" onclick="toggleBox('hint1')">💡 Petunjuk</button>
+            <button class="btn btn-explain" onclick="toggleBox('explain1')">📖 Pembahasan</button>
+        </div>
+        <div class="box hint-box" id="hint1">
+            Gunakan rumus Bunga Tunggal: <strong>B = M × i × t</strong>, di mana M = Modal awal, i = Suku bunga per tahun, dan t = Jangka waktu (tahun).
+        </div>
+        <div class="box explain-box" id="explain1">
+            <strong>Pembahasan:</strong><br>
+            Diketahui:<br>
+            • Modal awal (M) = Rp 5.000.000,00<br>
+            • Suku bunga (i) = 6% per tahun = 0,06<br>
+            • Waktu (t) = 3 tahun<br><br>
+            <div class="formula-box">B = M × i × t</div>
+            B = 5.000.000 × 0,06 × 3<br>
+            B = 300.000 × 3 = <strong>Rp 900.000,00</strong>
+        </div>
+    </div>
+
+    <!-- Soal 2 -->
+    <div class="question-card" id="q2">
+        <div class="question-header">
+            <span class="question-number">Soal 2</span>
+            <span class="badge badge-tunggal">Bunga Tunggal</span>
+        </div>
+        <div class="question-text">
+            Siti meminjam uang di koperasi sebesar <strong>Rp 2.000.000,00</strong> dengan bunga tunggal <strong>1% per bulan</strong>. Total uang yang harus dikembalikan Siti setelah <strong>8 bulan</strong> adalah...
+        </div>
+        <div class="options">
+            <button class="option-btn" onclick="checkAnswer(2, 'A', false, this)">A. Rp 2.080.000,00</button>
+            <button class="option-btn" onclick="checkAnswer(2, 'B', false, this)">B. Rp 2.120.000,00</button>
+            <button class="option-btn" onclick="checkAnswer(2, 'C', true, this)">C. Rp 2.160.000,00</button>
+            <button class="option-btn" onclick="checkAnswer(2, 'D', false, this)">D. Rp 2.240.000,00</button>
+        </div>
+        <div class="action-buttons">
+            <button class="btn btn-hint" onclick="toggleBox('hint2')">💡 Petunjuk</button>
+            <button class="btn btn-explain" onclick="toggleBox('explain2')">📖 Pembahasan</button>
+        </div>
+        <div class="box hint-box" id="hint2">
+            Hitung dulu total bunga (B = M × i × t), kemudian tambahkan bunga tersebut ke modal awal untuk mendapatkan Total Pengembalian (Mn = M + B).
+        </div>
+        <div class="box explain-box" id="explain2">
+            <strong>Pembahasan:</strong><br>
+            Diketahui:<br>
+            • M = Rp 2.000.000,00<br>
+            • i = 1% per bulan = 0,01<br>
+            • t = 8 bulan<br><br>
+            Bunga (B) = M × i × t<br>
+            B = 2.000.000 × 0,01 × 8 = Rp 160.000,00<br><br>
+            Total Pengembalian (Mn) = M + B<br>
+            Mn = 2.000.000 + 160.000 = <strong>Rp 2.160.000,00</strong>
+        </div>
+    </div>
+
+    <!-- Soal 3 -->
+    <div class="question-card" id="q3">
+        <div class="question-header">
+            <span class="question-number">Soal 3</span>
+            <span class="badge badge-tunggal">Bunga Tunggal</span>
+        </div>
+        <div class="question-text">
+            Pak Andi menginvestasikan uang sebesar <strong>Rp 10.000.000,00</strong>. Setelah <strong>2 tahun</strong>, tabungannya menjadi <strong>Rp 11.600.000,00</strong>. Jika menggunakan sistem bunga tunggal, berapa persentase bunga per tahunnya?
+        </div>
+        <div class="options">
+            <button class="option-btn" onclick="checkAnswer(3, 'A', true, this)">A. 8%</button>
+            <button class="option-btn" onclick="checkAnswer(3, 'B', false, this)">B. 10%</button>
+            <button class="option-btn" onclick="checkAnswer(3, 'C', false, this)">C. 12%</button>
+            <button class="option-btn" onclick="checkAnswer(3, 'D', false, this)">D. 16%</button>
+        </div>
+        <div class="action-buttons">
+            <button class="btn btn-hint" onclick="toggleBox('hint3')">💡 Petunjuk</button>
+            <button class="btn btn-explain" onclick="toggleBox('explain3')">📖 Pembahasan</button>
+        </div>
+        <div class="box hint-box" id="hint3">
+            Cari dulu besar bunganya (B = Mn − M). Lalu gunakan rumus i = B / (M × t).
+        </div>
+        <div class="box explain-box" id="explain3">
+            <strong>Pembahasan:</strong><br>
+            Diketahui:<br>
+            • M = Rp 10.000.000,00<br>
+            • Mn = Rp 11.600.000,00<br>
+            • t = 2 tahun<br><br>
+            Besar Bunga (B) = Mn − M = 11.600.000 − 10.000.000 = Rp 1.600.000,00<br><br>
+            Rumus Bunga Tunggal: B = M × i × t<br>
+            1.600.000 = 10.000.000 × i × 2<br>
+            1.600.000 = 20.000.000 × i<br>
+            i = 1.600.000 / 20.000.000 = 0,08 = <strong>8% per tahun</strong>
+        </div>
+    </div>
+
+    <!-- Soal 4 -->
+    <div class="question-card" id="q4">
+        <div class="question-header">
+            <span class="question-number">Soal 4</span>
+            <span class="badge badge-tunggal">Bunga Tunggal</span>
+        </div>
+        <div class="question-text">
+            Berapa lama waktu yang dibutuhkan agar tabungan awal sebesar <strong>Rp 4.000.000,00</strong> dapat berkembang menjadi <strong>Rp 4.600.000,00</strong> dengan suku bunga tunggal <strong>5% per tahun</strong>?
+        </div>
+        <div class="options">
+            <button class="option-btn" onclick="checkAnswer(4, 'A', false, this)">A. 2 tahun</button>
+            <button class="option-btn" onclick="checkAnswer(4, 'B', true, this)">B. 3 tahun</button>
+            <button class="option-btn" onclick="checkAnswer(4, 'C', false, this)">C. 4 tahun</button>
+            <button class="option-btn" onclick="checkAnswer(4, 'D', false, this)">D. 5 tahun</button>
+        </div>
+        <div class="action-buttons">
+            <button class="btn btn-hint" onclick="toggleBox('hint4')">💡 Petunjuk</button>
+            <button class="btn btn-explain" onclick="toggleBox('explain4')">📖 Pembahasan</button>
+        </div>
+        <div class="box hint-box" id="hint4">
+            Hitung selisih tabungan untuk mendapatkan Bunga (B), lalu selesaikan persamaan untuk mencari t: t = B / (M × i).
+        </div>
+        <div class="box explain-box" id="explain4">
+            <strong>Pembahasan:</strong><br>
+            Diketahui:<br>
+            • M = Rp 4.000.000,00<br>
+            • Mn = Rp 4.600.000,00<br>
+            • i = 5% per tahun = 0,05<br><br>
+            Bunga (B) = 4.600.000 − 4.000.000 = Rp 600.000,00<br><br>
+            B = M × i × t<br>
+            600.000 = 4.000.000 × 0,05 × t<br>
+            600.000 = 200.000 × t<br>
+            t = 600.000 / 200.000 = <strong>3 tahun</strong>
+        </div>
+    </div>
+
+    <!-- Soal 5 -->
+    <div class="question-card" id="q5">
+        <div class="question-header">
+            <span class="question-number">Soal 5</span>
+            <span class="badge badge-tunggal">Bunga Tunggal</span>
+        </div>
+        <div class="question-text">
+            Suatu pinjaman dengan bunga tunggal <strong>9% per tahun</strong> selama <strong>18 bulan</strong> menghasilkan total pengembalian sebesar <strong>Rp 6.810.000,00</strong>. Berapakah besar modal/pinjaman awal tersebut?
+        </div>
+        <div class="options">
+            <button class="option-btn" onclick="checkAnswer(5, 'A', true, this)">A. Rp 6.000.000,00</button>
+            <button class="option-btn" onclick="checkAnswer(5, 'B', false, this)">B. Rp 5.800.000,00</button>
+            <button class="option-btn" onclick="checkAnswer(5, 'C', false, this)">C. Rp 5.500.000,00</button>
+            <button class="option-btn" onclick="checkAnswer(5, 'D', false, this)">D. Rp 6.200.000,00</button>
+        </div>
+        <div class="action-buttons">
+            <button class="btn btn-hint" onclick="toggleBox('hint5')">💡 Petunjuk</button>
+            <button class="btn btn-explain" onclick="toggleBox('explain5')">📖 Pembahasan</button>
+        </div>
+        <div class="box hint-box" id="hint5">
+            Ubah waktu menjadi satuan tahun (18 bulan = 1,5 tahun). Gunakan rumus total modal Mn = M(1 + i × t).
+        </div>
+        <div class="box explain-box" id="explain5">
+            <strong>Pembahasan:</strong><br>
+            Diketahui:<br>
+            • Mn = Rp 6.810.000,00<br>
+            • i = 9% per tahun = 0,09<br>
+            • t = 18 bulan = 18/12 = 1,5 tahun<br><br>
+            Rumus: Mn = M × (1 + (i × t))<br>
+            6.810.000 = M × (1 + (0,09 × 1,5))<br>
+            6.810.000 = M × (1 + 0,135)<br>
+            6.810.000 = M × 1,135<br>
+            M = 6.810.000 / 1,135 = <strong>Rp 6.000.000,00</strong>
+        </div>
+    </div>
+
+
+    <!-- SEKSI BUNGA MAJEMUK -->
+    <div class="section-title">
+        <h2>Bagian 2: Bunga Majemuk</h2>
+    </div>
+
+    <!-- Soal 6 -->
+    <div class="question-card" id="q6">
+        <div class="question-header">
+            <span class="question-number">Soal 6</span>
+            <span class="badge badge-majemuk">Bunga Majemuk</span>
+        </div>
+        <div class="question-text">
+            Dewi menginvestasikan uang sebesar <strong>Rp 10.000.000,00</strong> di bank yang memberikan suku bunga majemuk <strong>10% per tahun</strong>. Jumlah uang Dewi pada akhir <strong>tahun ke-3</strong> adalah...
+        </div>
+        <div class="options">
+            <button class="option-btn" onclick="checkAnswer(6, 'A', false, this)">A. Rp 13.000.000,00</button>
+            <button class="option-btn" onclick="checkAnswer(6, 'B', true, this)">B. Rp 13.310.000,00</button>
+            <button class="option-btn" onclick="checkAnswer(6, 'C', false, this)">C. Rp 13.300.000,00</button>
+            <button class="option-btn" onclick="checkAnswer(6, 'D', false, this)">D. Rp 14.641.000,00</button>
+        </div>
+        <div class="action-buttons">
+            <button class="btn btn-hint" onclick="toggleBox('hint6')">💡 Petunjuk</button>
+            <button class="btn btn-explain" onclick="toggleBox('explain6')">📖 Pembahasan</button>
+        </div>
+        <div class="box hint-box" id="hint6">
+            Gunakan rumus Bunga Majemuk: <strong>Mn = M × (1 + i)<sup>n</sup></strong>. Catatan: (1,1)<sup>3</sup> = 1,331.
+        </div>
+        <div class="box explain-box" id="explain6">
+            <strong>Pembahasan:</strong><br>
+            Diketahui:<br>
+            • M = Rp 10.000.000,00<br>
+            • i = 10% per tahun = 0,1<br>
+            • n = 3 tahun<br><br>
+            <div class="formula-box">Mn = M × (1 + i)<sup>n</sup></div>
+            Mn = 10.000.000 × (1 + 0,1)<sup>3</sup><br>
+            Mn = 10.000.000 × (1,1)<sup>3</sup><br>
+            Mn = 10.000.000 × 1,331 = <strong>Rp 13.310.000,00</strong>
+        </div>
+    </div>
+
+    <!-- Soal 7 -->
+    <div class="question-card" id="q7">
+        <div class="question-header">
+            <span class="question-number">Soal 7</span>
+            <span class="badge badge-majemuk">Bunga Majemuk</span>
+        </div>
+        <div class="question-text">
+            Modal sebesar <strong>Rp 8.000.000,00</strong> dibungakan dengan bunga majemuk <strong>5% per tahun</strong>. Besar bunga (keuntungan bunga saja) yang diperoleh setelah <strong>2 tahun</strong> adalah...
+        </div>
+        <div class="options">
+            <button class="option-btn" onclick="checkAnswer(7, 'A', false, this)">A. Rp 800.000,00</button>
+            <button class="option-btn" onclick="checkAnswer(7, 'B', true, this)">B. Rp 820.000,00</button>
+            <button class="option-btn" onclick="checkAnswer(7, 'C', false, this)">C. Rp 8.820.000,00</button>
+            <button class="option-btn" onclick="checkAnswer(7, 'D', false, this)">D. Rp 840.000,00</button>
+        </div>
+        <div class="action-buttons">
+            <button class="btn btn-hint" onclick="toggleBox('hint7')">💡 Petunjuk</button>
+            <button class="btn btn-explain" onclick="toggleBox('explain7')">📖 Pembahasan</button>
+        </div>
+        <div class="box hint-box" id="hint7">
+            Hitung total uang terlebih dahulu (Mn), lalu kurangi dengan modal awal (Bunga = Mn − M).
+        </div>
+        <div class="box explain-box" id="explain7">
+            <strong>Pembahasan:</strong><br>
+            Diketahui:<br>
+            • M = Rp 8.000.000,00<br>
+            • i = 5% = 0,05<br>
+            • n = 2 tahun<br><br>
+            Mn = M × (1 + i)<sup>2</sup><br>
+            Mn = 8.000.000 × (1,05)<sup>2</sup><br>
+            Mn = 8.000.000 × 1,1025 = Rp 8.820.000,00<br><br>
+            Besar Bunga (B) = Mn − M<br>
+            B = 8.820.000 − 8.000.000 = <strong>Rp 820.000,00</strong>
+        </div>
+    </div>
+
+    <!-- Soal 8 -->
+    <div class="question-card" id="q8">
+        <div class="question-header">
+            <span class="question-number">Soal 8</span>
+            <span class="badge badge-majemuk">Bunga Majemuk</span>
+        </div>
+        <div class="question-text">
+            Rian menabung <strong>Rp 4.000.000,00</strong> di bank dengan bunga majemuk <strong>4% per semester</strong> (6 bulan). Berapakah jumlah tabungan Rian setelah <strong>1,5 tahun</strong>?
+        </div>
+        <div class="options">
+            <button class="option-btn" onclick="checkAnswer(8, 'A', false, this)">A. Rp 4.480.000,00</button>
+            <button class="option-btn" onclick="checkAnswer(8, 'B', false, this)">B. Rp 4.492.000,00</button>
+            <button class="option-btn" onclick="checkAnswer(8, 'C', true, this)">C. Rp 4.499.456,00</button>
+            <button class="option-btn" onclick="checkAnswer(8, 'D', false, this)">D. Rp 4.500.000,00</button>
+        </div>
+        <div class="action-buttons">
+            <button class="btn btn-hint" onclick="toggleBox('hint8')">💡 Petunjuk</button>
+            <button class="btn btn-explain" onclick="toggleBox('explain8')">📖 Pembahasan</button>
+        </div>
+        <div class="box hint-box" id="hint8">
+            Perhatikan periode bunganya! 1,5 tahun memiliki 3 semester (n = 3 periode).
+        </div>
+        <div class="box explain-box" id="explain8">
+            <strong>Pembahasan:</strong><br>
+            Diketahui:<br>
+            • M = Rp 4.000.000,00<br>
+            • i = 4% per semester = 0,04<br>
+            • Waktu = 1,5 tahun = 3 semester (n = 3)<br><br>
+            Mn = M × (1 + i)<sup>n</sup><br>
+            Mn = 4.000.000 × (1,04)<sup>3</sup><br>
+            Mn = 4.000.000 × 1,124864<br>
+            Mn = <strong>Rp 4.499.456,00</strong>
+        </div>
+    </div>
+
+    <!-- Soal 9 -->
+    <div class="question-card" id="q9">
+        <div class="question-header">
+            <span class="question-number">Soal 9</span>
+            <span class="badge badge-majemuk">Bunga Majemuk</span>
+        </div>
+        <div class="question-text">
+            Seseorang menginginkan memiliki uang sebesar <strong>Rp 12.100.000,00</strong> pada <strong>2 tahun</strong> yang akan datang. Jika bank memberikan bunga majemuk <strong>10% per tahun</strong>, berapakah modal awal (nilai sekarang) yang harus ditabungkan?
+        </div>
+        <div class="options">
+            <button class="option-btn" onclick="checkAnswer(9, 'A', true, this)">A. Rp 10.000.000,00</button>
+            <button class="option-btn" onclick="checkAnswer(9, 'B', false, this)">B. Rp 9.680.000,00</button>
+            <button class="option-btn" onclick="checkAnswer(9, 'C', false, this)">C. Rp 10.100.000,00</button>
+            <button class="option-btn" onclick="checkAnswer(9, 'D', false, this)">D. Rp 9.500.000,00</button>
+        </div>
+        <div class="action-buttons">
+            <button class="btn btn-hint" onclick="toggleBox('hint9')">💡 Petunjuk</button>
+            <button class="btn btn-explain" onclick="toggleBox('explain9')">📖 Pembahasan</button>
+        </div>
+        <div class="box hint-box" id="hint9">
+            Gunakan rumus mencari Modal Awal dari nilai akhir: <strong>M = Mn / (1 + i)<sup>n</sup></strong>.
+        </div>
+        <div class="box explain-box" id="explain9">
+            <strong>Pembahasan:</strong><br>
+            Diketahui:<br>
+            • Mn = Rp 12.100.000,00<br>
+            • i = 10% = 0,1<br>
+            • n = 2 tahun<br><br>
+            Mn = M × (1 + i)<sup>n</sup><br>
+            12.100.000 = M × (1 + 0,1)<sup>2</sup><br>
+            12.100.000 = M × (1,1)<sup>2</sup><br>
+            12.100.000 = M × 1,21<br>
+            M = 12.100.000 / 1,21 = <strong>Rp 10.000.000,00</strong>
+        </div>
+    </div>
+
+    <!-- Soal 10 -->
+    <div class="question-card" id="q10">
+        <div class="question-header">
+            <span class="question-number">Soal 10</span>
+            <span class="badge badge-majemuk">Bunga Majemuk</span>
+        </div>
+        <div class="question-text">
+            Pinjaman sebesar <strong>Rp 5.000.000,00</strong> akan dilunasi dengan bunga majemuk <strong>2% per bulan</strong>. Jika setelah beberapa bulan total pengembalian menjadi <strong>Rp 5.618.000,00</strong>, berapa bulan lama pinjaman tersebut?
+        </div>
+        <div class="options">
+            <button class="option-btn" onclick="checkAnswer(10, 'A', false, this)">A. 4 bulan</button>
+            <button class="option-btn" onclick="checkAnswer(10, 'B', false, this)">B. 5 bulan</button>
+            <button class="option-btn" onclick="checkAnswer(10, 'C', true, this)">C. 6 bulan</button>
+            <button class="option-btn" onclick="checkAnswer(10, 'D', false, this)">D. 7 bulan</button>
+        </div>
+        <div class="action-buttons">
+            <button class="btn btn-hint" onclick="toggleBox('hint10')">💡 Petunjuk</button>
+            <button class="btn btn-explain" onclick="toggleBox('explain10')">📖 Pembahasan</button>
+        </div>
+        <div class="box hint-box" id="hint10">
+            Substitusikan nilai ke Mn = M(1 + i)<sup>n</sup>. Hitung ratio Mn/M lalu cari nilai n berpangkat.
+        </div>
+        <div class="box explain-box" id="explain10">
+            <strong>Pembahasan:</strong><br>
+            Diketahui:<br>
+            • M = Rp 5.000.000,00<br>
+            • Mn = Rp 5.618.000,00<br>
+            • i = 2% per bulan = 0,02<br><br>
+            Mn = M × (1 + i)<sup>n</sup><br>
+            5.618.000 = 5.000.000 × (1,02)<sup>n</sup><br>
+            (1,02)<sup>n</sup> = 5.618.000 / 5.000.000<br>
+            (1,02)<sup>n</sup> = 1,1236<br><br>
+            Cari n:<br>
+            1,02<sup>1</sup> = 1,02<br>
+            1,02<sup>2</sup> = 1,0404<br>
+            1,02<sup>4</sup> = 1,0824<br>
+            1,02<sup>6</sup> = (1,02<sup>3</sup>)<sup>2</sup> = (1,061208)<sup>2</sup> ≈ 1,1236<br>
+            Maka, n = <strong>6 bulan</strong>.
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Latihan Matematika Keuangan - SMA / SMK / Perkuliahan</p>
+    </footer>
+</div>
+
+<script>
+    let answeredQuestions = {};
+    let currentScore = 0;
+
+    function checkAnswer(questionNum, optionSelected, isCorrect, btnElement) {
+        // Prevent re-scoring same question
+        if (answeredQuestions[questionNum]) return;
+
+        const parentCard = document.getElementById('q' + questionNum);
+        const options = parentCard.querySelectorAll('.option-btn');
+        
+        // Disable all option buttons for this question
+        options.forEach(opt => {
+            opt.disabled = true;
+            opt.style.cursor = 'default';
+        });
+
+        if (isCorrect) {
+            btnElement.classList.add('correct');
+            currentScore += 1;
+            document.getElementById('score').innerText = currentScore;
+        } else {
+            btnElement.classList.add('incorrect');
+            // Highlight the correct one
+            options.forEach(opt => {
+                if(opt.getAttribute('onclick').includes('true')) {
+                    opt.classList.add('correct');
+                }
+            });
+        }
+
+        answeredQuestions[questionNum] = true;
+    }
+
+    function toggleBox(boxId) {
+        const box = document.getElementById(boxId);
+        if (box.style.display === "block") {
+            box.style.display = "none";
+        } else {
+            box.style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>
